@@ -88,6 +88,8 @@ export default function ParametersModal(props) {
                                             params={props.params}
                                             setParams={props.setParams}
                                             intCol={props.intCol}
+                                            stepId={props.stepId}
+                                            experimentDetails={props.experimentDetails}
                 ></NormalizationParams>
             case 'summary-stat':
                 return <SummaryStatParams commonResult={props.commonResult}
