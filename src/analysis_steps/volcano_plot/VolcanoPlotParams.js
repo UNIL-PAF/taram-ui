@@ -27,7 +27,8 @@ export default function VolcanoPlotParams(props) {
                 useAdjustedPVal: false,
                 log10PVal: true,
                 comparison: comparison[0],
-                showQVal: true
+                showQVal: true,
+                plotAllComps: false
             })
         }else if(props.params.comparison && selComp === 0){
             const c = props.params.comparison
@@ -80,12 +81,18 @@ export default function VolcanoPlotParams(props) {
             <Space direction="vertical" size="middle">
 
                 <span style={{paddingLeft: "10px"}}>Select comparision &nbsp;<Select value={selComp}
-                                                                                     style={{width: 400}}
-                                                                                     onChange={handleChange}>
+                                                                                     style={{width: 400, marginRight: "50px"}}>
+                                                                                     onChange={handleChange}
+                                                                                     disabled={props.params.plotAllComps}>
                     {comparison.map((comp, i) => {
                         const name = comp.group1 + " - " + comp.group2
                         return <Option key={i} value={i}>{name}</Option>
-                    })}</Select></span>
+                    })}</Select>
+                <Checkbox
+                    onChange={(val) => checkboxChange("plotAllComps", val)} checked={props.params.plotAllComps}>
+                   Use all comparisions.
+                </Checkbox>
+                </span>
                 <span style={{paddingLeft: "10px"}}>Significance threshold &nbsp;<InputNumber
                     value={props.params.pValThresh}
                     onChange={(val) => valueChange("pValThresh", val)}></InputNumber></span>
@@ -96,6 +103,7 @@ export default function VolcanoPlotParams(props) {
                     <Switch onChange={(val) => changeSwitch(val)} checkedChildren="q-values" unCheckedChildren="p-values" checked={props.params.useAdjustedPVal} />
                     &nbsp;on the y-axis.
                 </span>
+
                 <Checkbox
                     disabled={props.params.useAdjustedPVal}
                     onChange={(val) => checkboxChange("showQVal", val)} checked={props.params.showQVal}>
