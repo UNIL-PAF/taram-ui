@@ -21,7 +21,12 @@ export default function Normalization(props) {
         "none": "None"
     }
 
-    const normalizationText = () => {
+    const normalizationText = (results) => {
+        if(params.normalizationType === "sel-prot"){
+            const selThings = (results.selGenes ? results.selGenes : params.selProts)
+            return "Normalized to the median of the selected proteins [" + selThings.join(", ") + "]"
+        }
+
         const myType = normType[params.normalizationType]
         if(params.normalizationCalculation === "division"){
             return "Divide by " + myType
@@ -61,7 +66,7 @@ export default function Normalization(props) {
                     <Col span={8}>
                         <div className={"analysis-step-param-box"}>
                             <div className={"analysis-step-param-content"}>
-                                {<p className={"analysis-step-param-line"}>{normalizationText()}</p>}
+                                {<p className={"analysis-step-param-line"}>{normalizationText(results)}</p>}
                             </div>
                         </div>
                     </Col>

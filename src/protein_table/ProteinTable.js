@@ -200,10 +200,10 @@ export default function ProteinTable(props) {
                         style={{marginBottom: 16, width: 330}}
                     />
                 </div>
-                <div>Label with &nbsp;<Switch onChange={(val) => changeLabelSwitch(!val)} checkedChildren="Gene name"
+                {props.showTargetSwitch !== false && <div>Label with &nbsp;<Switch onChange={(val) => changeLabelSwitch(!val)} checkedChildren="Gene name"
                                               unCheckedChildren="Protein AC"
                                               checked={!props.showProteinACs}/>
-                </div>
+                </div>}
             </div>
 
             {(!props.tableData && !props.loadingError) && <Spin tip="Loading..."></Spin>}

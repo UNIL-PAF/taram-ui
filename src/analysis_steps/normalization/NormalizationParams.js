@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {Checkbox, Select, Space, Typography} from 'antd';
 import {getNumCols} from "../CommonStepUtils";
-import {defaultColors} from "../../common/PlotColors";
 import ProteinTable from "../../protein_table/ProteinTable";
 import {useDispatch, useSelector} from "react-redux";
 import {getProteinTable} from "../../protein_table/BackendProteinTable";
@@ -15,12 +14,7 @@ export default function NormalizationParams(props) {
     const proteinTable = useSelector(state => state.proteinTable.data)
     const proteinTableError = useSelector(state => state.proteinTable.error)
     const isLog = props.commonResult.intColIsLog
-    const nrGroups = Object.values(props.experimentDetails).reduce((a, v) => {
-        if(v.group && !a.includes(v.group)) {
-            return a.concat(v.group)
-        }
-        return a
-    }, []).length
+
     const dispatch = useDispatch();
     
     useEffect(() => {
@@ -80,8 +74,8 @@ export default function NormalizationParams(props) {
             loadingError={proteinTableError}
             paramName={"selProts"}
             target={"prot"}
-            showProteinACs={props.params.showProteinACs}
-            defaultColors={defaultColors.slice(nrGroups)}>
+            showTargetSwitch={false}
+            >
         </ProteinTable>
     }
 
