@@ -81,7 +81,7 @@ export default function VolcanoPlotParams(props) {
             <Space direction="vertical" size="middle">
 
                 <span style={{paddingLeft: "10px"}}>Select comparision &nbsp;<Select value={selComp}
-                                                                                     style={{width: 400, marginRight: "50px"}}>
+                                                                                     style={{width: 400, marginRight: "50px"}}
                                                                                      onChange={handleChange}
                                                                                      disabled={props.params.plotAllComps}>
                     {comparison.map((comp, i) => {
