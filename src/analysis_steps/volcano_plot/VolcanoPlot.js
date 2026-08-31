@@ -273,8 +273,7 @@ export default function VolcanoPlot(props) {
                     label: {show: false},
                     symbolSize: 5,
                     datasetIndex: 2,
-                    large: true,
-                    largeThreshold: 1,
+                    large: false,
                     type: 'scatter',
                     encode: {
                         x: 'fc',
