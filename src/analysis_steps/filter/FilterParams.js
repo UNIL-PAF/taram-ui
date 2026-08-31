@@ -130,7 +130,7 @@ export default function FilterParams(props) {
             <Col span={8}>
                 <span>
                     <Checkbox checked={props.params.removeOnlyIdentifiedBySite}
-                              disabled={props.resType === "Spectronaut"}
+                              disabled={props.resType !== "MaxQuant"}
                               onChange={(e) => handleChange("removeOnlyIdentifiedBySite", e.target.checked)}>
                     </Checkbox>
                     <span style={{paddingLeft: "20px"}}>Remove only-identified-by-site</span>
@@ -139,7 +139,7 @@ export default function FilterParams(props) {
                 <br/>
                 <span>
                     <Checkbox checked={props.params.removeReverse}
-                              disabled={props.resType === "Spectronaut"}
+                              disabled={props.resType !== "MaxQuant"}
                               onChange={(e) => handleChange("removeReverse", e.target.checked)}>
                     </Checkbox>
                     <span style={{paddingLeft: "20px"}}>Remove reverse</span>
@@ -148,6 +148,7 @@ export default function FilterParams(props) {
                 <br/>
                 <span>
                     <Checkbox checked={props.params.removePotentialContaminant}
+                              disabled={props.resType !== "MaxQuant" && props.resType !== "Spectronaut"}
                               onChange={(e) => handleChange("removePotentialContaminant", e.target.checked)}>
                     </Checkbox>
                     <span style={{paddingLeft: "20px"}}>Remove potential contaminants</span>
