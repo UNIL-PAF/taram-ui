@@ -266,6 +266,12 @@ export default function InitialResult(props) {
                                 <Col>&nbsp;{results.spectronautSetup.analysisDate}</Col>
                             </Row>
                         }
+                        {results.spectronautSetup && results.spectronautSetup.normalisation != null &&
+                            <Row className={"analysis-step-row"}>
+                                <Col><strong>Cross-run normalization:</strong></Col>
+                                <Col>&nbsp;{results.spectronautSetup.normalisation ? "True" : "False"}</Col>
+                            </Row>
+                        }
                         {results.fastaFiles &&
                             <Row className={"analysis-step-row"}>
                                 <Col><strong>Fasta files:</strong></Col>
