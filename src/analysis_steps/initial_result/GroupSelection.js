@@ -37,10 +37,23 @@ export default function GroupSelection(props) {
             nextIdx = nextIdx + 1
         }
         const newName = "Group-" + nextIdx
-        newCols[(nextIdx-1)+"-"+newName] = {name: newName, items: []}
+
+        // the new group shifts the positions of the others, so we fix the colors that were taken from their position
+        props.params.groupsOrdered.forEach((groupId, i) => {
+            if(newCols[groupId] && !newCols[groupId].color){
+                newCols[groupId] = {...newCols[groupId], color: defaultColors[i % defaultColors.length]}
+            }
+        })
+
+        // the new group gets the first default color which is not used yet
+        const usedColors = props.params.groupsOrdered.map(groupId => newCols[groupId] && newCols[groupId].color)
+        const newColor = defaultColors.find(c => !usedColors.includes(c)) || defaultColors[props.params.groupsOrdered.length % defaultColors.length]
+
+        newCols[(nextIdx-1)+"-"+newName] = {name: newName, items: [], color: newColor}
         props.setParams({
             ...props.params,
-            groupsOrdered: props.params.groupsOrdered.concat((nextIdx-1)+"-"+newName),
+            // add the new group on the left, just after "Experiments"
+            groupsOrdered: [(nextIdx-1)+"-"+newName].concat(props.params.groupsOrdered),
             groupData: newCols
         })
     }
@@ -208,7 +221,11 @@ export default function GroupSelection(props) {
                                                             : "whitesmoke",
                                                         padding: 4,
                                                         width: myWidth,
-                                                        minHeight: 500
+                                                        // with many samples the columns get scrollbars, so that the modal stays small
+                                                        // and the horizontal scrollbar remains visible
+                                                        minHeight: "min(500px, 60vh)",
+                                                        maxHeight: "60vh",
+                                                        overflowY: "auto"
                                                     }}
                                                 >
                                                     {column.items.map((item, index) => {
