@@ -15,7 +15,7 @@ export default function GroupFilter(props) {
     const isDone = props.data.status === "done"
 
     const groupTxt = {
-        'one_group': "one group",
+        'one_group': "at least one group",
         'all_groups': "all groups",
         'total': "total"
     }
@@ -53,8 +53,10 @@ export default function GroupFilter(props) {
                     <Col span={8}>
                         <div className={"analysis-step-param-box"}>
                             <div className={"analysis-step-param-content"}>
-                                <p className={"analysis-step-param-line"}>Only keep rows where <em>{myIntField}</em> has
-                                    at least {params.minNrValid} valid values in {groupTxt[params.filterInGroup]}.</p>
+                                <p className={"analysis-step-param-line"}>Only keep rows where <em>{myIntField}</em> has {params.minNrValid} valid values in {groupTxt[params.filterInGroup]}.</p>
+                                {params.excludedGroups && params.excludedGroups.length > 0 &&
+                                    <p className={"analysis-step-param-line"}>Groups not
+                                        considered: {params.excludedGroups.join(", ")}.</p>}
                             </div>
                         </div>
                     </Col>

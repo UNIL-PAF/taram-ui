@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {Checkbox, InputNumber, Select, Space} from 'antd';
+import {Checkbox, Col, InputNumber, Row, Select, Space, Switch} from 'antd';
 import {getNumCols} from "../CommonStepUtils";
 
 const {Option} = Select;
@@ -8,6 +8,9 @@ export default function GroupFilterParams(props) {
 
     const numCols = getNumCols(props.commonResult.headers)
     const [useDefaultCol, setUseDefaultCol] = useState()
+    const groups = Object.values(props.experimentDetails || {})
+        .map(a => a.group)
+        .reduce((a, v) => (v !== null && v !== undefined && a.indexOf(v) === -1) ? a.concat(v) : a, [])
 
     useEffect(() => {
         if (!props.params) {
@@ -40,12 +43,32 @@ export default function GroupFilterParams(props) {
         props.setParams(newParams)
     }
 
+    function changeGroupSwitch(group, checked) {
+        const excluded = (props.params.excludedGroups || []).filter(g => g !== group)
+        props.setParams({...props.params, excludedGroups: checked ? excluded : excluded.concat(group)})
+    }
+
+    function showGroups() {
+        const excluded = props.params.excludedGroups || []
+        return <Space direction="vertical" size="small">
+            <strong>Groups</strong>
+            {groups.map(g => {
+                return <span key={g}>
+                    <span style={{display: "inline-block", minWidth: "120px", paddingRight: "10px"}}>{g}</span>
+                    <Switch size="small" checked={!excluded.includes(g)}
+                            onChange={(checked) => changeGroupSwitch(g, checked)}/>
+                </span>
+            })}
+        </Space>
+    }
+
     function filterInGroupChange(value) {
         props.setParams({...props.params, filterInGroup: value})
     }
 
     function showOptions() {
-        return <>
+        return <Row gutter={24}>
+            <Col span={groups.length > 0 ? 16 : 24}>
             <Space direction="vertical" size="middle">
                 <Checkbox
                     onChange={changeUseDefaultCol} checked={useDefaultCol}>Use default intensity values [{props.intCol}]
@@ -78,7 +101,9 @@ export default function GroupFilterParams(props) {
             </Select>
         </span>
             </Space>
-        </>
+            </Col>
+            {groups.length > 0 && <Col span={8}>{showGroups()}</Col>}
+        </Row>
     }
 
     return (<>

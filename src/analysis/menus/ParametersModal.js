@@ -76,6 +76,7 @@ export default function ParametersModal(props) {
                                           params={props.params}
                                           setParams={props.setParams}
                                           intCol={props.intCol}
+                                          experimentDetails={props.experimentDetails}
                 ></GroupFilterParams>
             case 'log-transformation':
                 return <LogTransformationParams commonResult={props.commonResult}
