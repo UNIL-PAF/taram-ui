@@ -3,7 +3,7 @@ import {Alert, Layout} from 'antd';
 import ResultsTable from "./ResultsTable";
 import {getResults} from "./BackendResults"
 import {useSelector} from "react-redux";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router";
 
 const {Content} = Layout;
 

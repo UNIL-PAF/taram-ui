@@ -1,5 +1,5 @@
 import {Col, Menu, Row} from "antd";
-import {Link, useLocation} from "react-router-dom";
+import {Link, useLocation} from "react-router";
 import React, {useEffect, useState} from "react";
 import LoadingInfo from "./LoadingInfo";
 

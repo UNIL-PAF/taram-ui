@@ -1,5 +1,5 @@
 import {Layout} from "antd";
-import {Route, Routes} from "react-router-dom";
+import {Route, Routes} from "react-router";
 import Results from "../results/Results";
 import Navbar from "./Navbar";
 import Analysis from "../analysis/Analysis";
