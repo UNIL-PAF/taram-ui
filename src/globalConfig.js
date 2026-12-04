@@ -9,4 +9,4 @@ globalConfig.version = 'v2.18.4'
 globalConfig.urlBackend = "http://localhost:8080/"
 //globalConfig.urlBackend = "http://taram-dev.dcsr.unil.ch/backend/"
 
-module.exports = globalConfig;
+export default globalConfig;
